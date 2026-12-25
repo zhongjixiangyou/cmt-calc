@@ -5,32 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先天性肌性斜颈恢复时间预测</title>
 <style>
-:root{
-  --bg:#f3f5f9; --card:#ffffff; --text:#111827; --muted:#6b7280; --line:#e5e7eb;
-  --accent:#2563eb; --accent-soft:#e0ecff; --good:#0d9488; --shadow:0 8px 30px rgba(15,23,42,.08);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0e1116; --card:#171b22; --text:#e8edf5; --muted:#9aa4b2; --line:#2a303b;
-    --accent:#5b9bff; --accent-soft:#1b2a44; --good:#2dd4bf; --shadow:0 8px 30px rgba(0,0,0,.35); }
-}
+:root{--bg:#f3f5f9;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent-soft:#e0ecff;--shadow:0 8px 30px rgba(15,23,42,.08);}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--text:#e8edf5;--muted:#9aa4b2;--line:#2a303b;--accent:#5b9bff;--accent-soft:#1b2a44;--shadow:0 8px 30px rgba(0,0,0,.35);}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
-  line-height:1.5;padding:18px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.5;padding:18px}
 .wrap{max-width:720px;margin:0 auto}
-h1{font-size:22px;margin:0 0 4px;letter-spacing:.2px}
+h1{font-size:22px;margin:0 0 4px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-  padding:18px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:520px){.grid{grid-template-columns:1fr}}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
-input,select{width:100%;padding:11px 12px;font-size:16px;color:var(--text);background:var(--bg);
-  border:1px solid var(--line);border-radius:10px;outline:none}
+input,select{width:100%;padding:11px 12px;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;outline:none}
 input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-button{width:100%;padding:13px;margin-top:14px;font-size:16px;font-weight:600;color:#fff;
-  background:var(--accent);border:0;border-radius:12px;cursor:pointer}
-button:active{transform:translateY(1px)}
+button{width:100%;padding:13px;margin-top:14px;font-size:16px;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:12px;cursor:pointer}
 .res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
 .res div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .res .num{font-size:24px;font-weight:700;color:var(--accent)}
@@ -44,10 +32,9 @@ canvas{width:100%;height:220px;display:block}
 <div class="wrap">
   <h1>先天性肌性斜颈恢复时间预测</h1>
   <p class="sub">输入初诊信息，查看 6 / 12 / 24 个月内的恢复概率</p>
-
   <div class="card">
     <div class="grid">
-      <div><label>年龄（月）</label><input id="age" type="number" value="3" min="0" max="60" step="0.5"></div>
+      <div><label>月龄</label><select id="age"><option value="<2"><2 月</option><option value="2-3">2-3 月</option><option value="3-4">3-4 月</option><option value="4-6">4-6 月</option><option value="6-9">6-9 月</option><option value="9-12">9-12 月</option><option value="12-24">12-24 月</option><option value=">24">>24 月</option></select></div>
       <div><label>性别</label><select id="sex"><option value="女">女</option><option value="男">男</option></select></div>
       <div><label>侧别</label><select id="side"><option value="左">左</option><option value="右">右</option></select></div>
       <div><label>头偏斜角度（°）</label><input id="tilt" type="number" value="8" min="0" max="60" step="1"></div>
@@ -55,7 +42,6 @@ canvas{width:100%;height:220px;display:block}
     </div>
     <button onclick="calc()">计算</button>
   </div>
-
   <div class="card">
     <div class="res">
       <div><div class="num" id="r6">–</div><div class="lbl">6 个月恢复</div></div>
@@ -63,51 +49,27 @@ canvas{width:100%;height:220px;display:block}
       <div><div class="num" id="r24">–</div><div class="lbl">24 个月恢复</div></div>
     </div>
     <canvas id="chart"></canvas>
-    <div class="note">基于 2,918 例初诊患儿的回顾性队列（两院区合并）。预测值仅供临床参考，不替代医生判断。</div>
+    <div class="note">基于 2,884 例初诊患儿的回顾性队列（两院区合并，月龄按 8 档分组）。c-index 0.733。预测值仅供临床参考，不替代医生判断；模型尚未经外部验证。</div>
   </div>
   <div class="foot">本工具为研究模型演示</div>
 </div>
-
 <script>
-const M = {"cov": ["age_s", "sex_m", "side_r", "tilt_s", "D_(0,.5]", "D_(.5,1]", "D_(1,2]", "D_(2,4]", "D_(4,6]", "D_(6,8]", "D_>8", "age_miss"], "beta": [-0.11664115166257222, -0.09989352731332493, 0.033483052385482444, -0.304182550836521, -0.01087634394043424, -0.38610983554715317, -0.9958381587188296, -1.5256441377552368, -1.4373239714584325, -1.4970889210046077, -1.9945947029776927, -0.7362323466906375], "age_mean": 6.194144395826797, "age_sd": 8.272488181131123, "tilt_mean": 8.314256339958876, "tilt_sd": 5.875780371406485, "baseline": [[0, 1.0], [15, 0.999027], [30, 0.974122], [45, 0.892799], [60, 0.835169], [75, 0.774521], [90, 0.722609], [105, 0.659344], [120, 0.613065], [135, 0.589539], [150, 0.543272], [165, 0.513333], [180, 0.483928], [195, 0.456866], [210, 0.419535], [225, 0.401971], [240, 0.382469], [255, 0.360877], [270, 0.329249], [285, 0.301493], [300, 0.281014], [315, 0.254217], [330, 0.241285], [345, 0.224833], [360, 0.214596], [375, 0.197157], [390, 0.188231], [405, 0.168854], [420, 0.158448], [435, 0.152958], [450, 0.138289], [465, 0.125707], [480, 0.111332], [495, 0.107628], [510, 0.100214], [525, 0.089324], [540, 0.083963], [555, 0.08014], [570, 0.072454], [585, 0.068686], [600, 0.058889], [615, 0.047902], [630, 0.047902], [645, 0.044309], [660, 0.035445], [675, 0.035445], [690, 0.031918], [705, 0.030173], [720, 0.028415], [735, 0.026421], [750, 0.022577], [765, 0.020807], [780, 0.020807], [795, 0.018918], [810, 0.017195], [825, 0.015532], [840, 0.015532], [855, 0.0121], [870, 0.0121], [885, 0.0121], [900, 0.0121], [915, 0.0121], [930, 0.0121], [945, 0.0121], [960, 0.008822], [975, 0.008822], [990, 0.007373], [1005, 0.007373], [1020, 0.007373], [1035, 0.007373], [1050, 0.007373], [1065, 0.005832], [1080, 0.005832], [1095, 0.005832]], "n": 2918, "events": 996};
-const cov = M.cov, beta = {};
-cov.forEach((c,i)=>beta[c]=M.beta[i]);
+const M = {"cov": ["sex_m", "side_r", "tilt_s", "D_(0,.5]", "D_(.5,1]", "D_(1,2]", "D_(2,4]", "D_(4,6]", "D_(6,8]", "D_>8", "A_2-3", "A_3-4", "A_4-6", "A_6-9", "A_9-12", "A_12-24", "A_>24"], "beta": [-0.09567492173143499, 0.026483889915425413, -0.3168181405392144, -0.01567148319194636, -0.40552685008623457, -1.0392822371951482, -1.5721652305899956, -1.4525753273181214, -1.4403490618394703, -1.9184187173778882, 0.06371553637789616, 0.2462144647704935, 0.15319330568551534, 0.03864212075814708, -0.2917656245805957, -0.44133928882776613, -0.12102185483290578], "se": [0.06437081017041782, 0.06609223434090422, 0.03809566665420373, 0.08603254090904888, 0.09132721703125299, 0.12210799021981984, 0.19791360307448919, 0.20041310804078605, 0.2064996743051528, 0.228453147581587, 0.1599708864272382, 0.14747826409188466, 0.14908123912559648, 0.15245648535782208, 0.1989071182997282, 0.19290671535684983, 0.23224325430591253], "tilt_mean": 8.32004160887656, "tilt_sd": 5.875621504089216, "age_bands": ["<2", "2-3", "3-4", "4-6", "6-9", "9-12", "12-24", ">24"], "age_bins": [-0.001, 2, 3, 4, 6, 9, 12, 24, 100], "diff_bands": ["0", "(0,.5]", "(.5,1]", "(1,2]", "(2,4]", "(4,6]", "(6,8]", ">8"], "diff_bins": [-0.001, 0.001, 0.5, 1, 2, 4, 6, 8, 100], "baseline": [[0, 1.0], [15, 0.99909], [30, 0.975765], [45, 0.900027], [60, 0.845768], [75, 0.788444], [90, 0.739092], [105, 0.678218], [120, 0.632746], [135, 0.60949], [150, 0.563649], [165, 0.534802], [180, 0.506372], [195, 0.479087], [210, 0.441353], [225, 0.423496], [240, 0.403584], [255, 0.382915], [270, 0.350196], [285, 0.321474], [300, 0.300141], [315, 0.272088], [330, 0.258515], [345, 0.241177], [360, 0.23035], [375, 0.211918], [390, 0.202512], [405, 0.182016], [420, 0.170942], [435, 0.165053], [450, 0.149296], [465, 0.135746], [480, 0.120139], [495, 0.118107], [510, 0.110007], [525, 0.098198], [540, 0.092388], [555, 0.088243], [570, 0.079877], [585, 0.075766], [600, 0.065117], [615, 0.053177], [630, 0.053177], [645, 0.049291], [660, 0.039751], [675, 0.039751], [690, 0.03587], [705, 0.033954], [720, 0.032016], [735, 0.029792], [750, 0.025483], [765, 0.023494], [780, 0.023494], [795, 0.021274], [810, 0.019258], [825, 0.017293], [840, 0.017293], [855, 0.013029], [870, 0.013029], [885, 0.013029], [900, 0.013029], [915, 0.013029], [930, 0.013029], [945, 0.013029], [960, 0.009042], [975, 0.009042], [990, 0.007282], [1005, 0.007282], [1020, 0.007282], [1035, 0.007282], [1050, 0.007282], [1065, 0.005413], [1080, 0.005413], [1095, 0.005413]], "n": 2884, "events": 986};
+const beta = {}; M.cov.forEach((c,i)=>beta[c]=M.beta[i]);
 const B = M.baseline;
-
-function binOf(d){
-  if(d<=0.0001) return '0';
-  if(d<=0.5) return '(0,.5]';
-  if(d<=1) return '(.5,1]';
-  if(d<=2) return '(1,2]';
-  if(d<=4) return '(2,4]';
-  if(d<=6) return '(4,6]';
-  if(d<=8) return '(6,8]';
-  return '>8';
-}
+function binOf(d){if(d<=0.0001)return '0';if(d<=0.5)return '(0,.5]';if(d<=1)return '(.5,1]';if(d<=2)return '(1,2]';if(d<=4)return '(2,4]';if(d<=6)return '(4,6]';if(d<=8)return '(6,8]';return '>8';}
 function etaOf(age,sex,side,tilt,diff){
-  let e = beta.age_s*((age-M.age_mean)/M.age_sd)
-        + beta.sex_m*(sex==='男'?1:0)
-        + beta.side_r*(side==='右'?1:0)
-        + beta.tilt_s*((tilt-M.tilt_mean)/M.tilt_sd);
-  const b = binOf(diff);
-  if(b!=='0') e += (beta['D_'+b]||0);
+  let e = beta.sex_m*(sex==='男'?1:0) + beta.side_r*(side==='右'?1:0) + beta.tilt_s*((tilt-M.tilt_mean)/M.tilt_sd);
+  if(age!=='<2') e += (beta['A_'+age]||0);
+  const b=binOf(diff); if(b!=='0') e += (beta['D_'+b]||0);
   return e;
 }
-function S0at(t){
-  if(t<=0) return 1;
-  let s=1;
-  for(const [tt,ss] of B){ if(tt<=t) s=ss; else break; }
-  return s;
-}
-function recAt(t,eta){
-  const s0=S0at(t);
-  return 1-Math.pow(s0, Math.exp(eta));
-}
-function fmt(x){ return (x*100).toFixed(0)+'%'; }
-
+function S0at(t){if(t<=0)return 1;let s=1;for(const [tt,ss] of B){if(tt<=t)s=ss;else break;}return s;}
+function recAt(t,eta){return 1-Math.pow(S0at(t),Math.exp(eta));}
+function fmt(x){return (x*100).toFixed(0)+'%';}
 let curEta=0;
 function calc(){
-  const age=+document.getElementById('age').value;
+  const age=document.getElementById('age').value;
   const sex=document.getElementById('sex').value;
   const side=document.getElementById('side').value;
   const tilt=+document.getElementById('tilt').value;
@@ -119,37 +81,23 @@ function calc(){
   draw();
 }
 function draw(){
-  const cv=document.getElementById('chart');
-  const dpr=window.devicePixelRatio||1;
-  const w=cv.clientWidth, h=cv.clientHeight;
-  cv.width=w*dpr; cv.height=h*dpr;
-  const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,w,h);
-  const pad={l:38,r:12,t:14,b:26};
-  const xw=w-pad.l-pad.r, yh=h-pad.t-pad.b;
+  const cv=document.getElementById('chart');const dpr=window.devicePixelRatio||1;
+  const w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+  const pad={l:38,r:12,t:14,b:26};const xw=w-pad.l-pad.r,yh=h-pad.t-pad.b;
   const css=getComputedStyle(document.documentElement);
   const line=css.getPropertyValue('--line').trim()||'#e5e7eb';
   const muted=css.getPropertyValue('--muted').trim()||'#6b7280';
   const accent=css.getPropertyValue('--accent').trim()||'#2563eb';
-  ctx.strokeStyle=line; ctx.fillStyle=muted; ctx.lineWidth=1; ctx.font='11px sans-serif';
-  for(let i=0;i<=4;i++){
-    const y=pad.t+yh*i/4;
-    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(w-pad.r,y); ctx.stroke();
-    ctx.fillText((100-25*i)+'%', 4, y+4);
-  }
-  for(let i=0;i<=6;i++){
-    const x=pad.l+xw*i/6;
-    ctx.fillText((i*6)+'月', x-8, h-8);
-  }
-  ctx.beginPath();
-  ctx.strokeStyle=accent; ctx.lineWidth=2.5;
-  let first=true;
-  for(const [t,s0] of B){
-    if(t>1095) break;
-    const r=1-Math.pow(s0, Math.exp(curEta));
-    const x=pad.l+xw*(t/1095);
-    const y=pad.t+yh*(1-r);
-    if(first){ctx.moveTo(x,y);first=false;} else ctx.lineTo(x,y);
+  ctx.strokeStyle=line;ctx.fillStyle=muted;ctx.lineWidth=1;ctx.font='11px sans-serif';
+  for(let i=0;i<=4;i++){const y=pad.t+yh*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((100-25*i)+'%',4,y+4);}
+  for(let i=0;i<=6;i++){const x=pad.l+xw*i/6;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+yh);ctx.stroke();ctx.fillText((i*6)+'月',x-8,h-8);}
+  ctx.beginPath();ctx.strokeStyle=accent;ctx.lineWidth=2;
+  const maxT=1095;
+  for(let i=0;i<=180;i++){
+    const t=maxT*i/180;const r=recAt(t,curEta)*100;
+    const x=pad.l+xw*(t/maxT);const y=pad.t+yh*(1-r/100);
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
   }
   ctx.stroke();
 }
