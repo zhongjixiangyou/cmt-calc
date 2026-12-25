@@ -51,7 +51,7 @@ canvas{width:100%;height:220px;display:block}
       <div><div class="num" id="r24">–</div><div class="lbl">24 个月恢复</div></div>
     </div>
     <canvas id="chart"></canvas>
-    <div class="note">基于 2,808 例初诊患儿（≤24 月龄）的回顾性队列（两院区合并，月龄按 7 档分组）。c-index 0.734。预测值仅供临床参考，不替代医生判断；模型尚未经外部验证。</div>
+    <div class="note">基于 2,808 例初诊患儿（≤24 月龄）的回顾性队列（两院区合并，月龄按 7 档分组），曲线显示至 24 月。c-index 0.734。预测值仅供临床参考，不替代医生判断；模型尚未经外部验证。</div>
   </div>
   <div class="foot">本工具为研究模型演示</div>
 </div>
@@ -108,7 +108,7 @@ function draw(){
   for(let i=0;i<=4;i++){const y=pad.t+yh*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((100-25*i)+'%',4,y+4);}
   for(let i=0;i<=6;i++){const x=pad.l+xw*i/6;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+yh);ctx.stroke();ctx.fillText((i*6)+'月',x-8,h-8);}
   ctx.beginPath();ctx.strokeStyle=accent;ctx.lineWidth=2;
-  const maxT=1095;
+  const maxT=730;
   for(let i=0;i<=180;i++){
     const t=maxT*i/180;const r=recAt(t,curEta)*100;
     const x=pad.l+xw*(t/maxT);const y=pad.t+yh*(1-r/100);
