@@ -32,7 +32,7 @@ canvas{width:100%;height:220px;display:block}
 <body>
 <div class="wrap">
   <h1>先天性肌性斜颈恢复时间预测</h1>
-  <p class="sub">输入初诊信息，查看 6 / 12 / 24 个月内的恢复概率</p>
+  <p class="sub">输入初诊信息，查看自初诊评估起 6 / 12 / 24 个月内的恢复概率</p>
   <div class="card">
     <div class="grid">
       <div><label>月龄（0–24）</label><input id="age" type="number" value="3" min="0" max="24" step="0.5"><div id="band" class="note" style="margin-top:6px"></div></div>
@@ -51,7 +51,7 @@ canvas{width:100%;height:220px;display:block}
       <div><div class="num" id="r24">–</div><div class="lbl">24 个月恢复</div></div>
     </div>
     <canvas id="chart"></canvas>
-    <div class="note">基于 2,808 例初诊患儿（≤24 月龄）的回顾性队列（两院区合并，月龄按 7 档分组），曲线显示至 24 月。c-index 0.734。预测值仅供临床参考，不替代医生判断；模型尚未经外部验证。</div>
+    <div class="note">基于 2,808 例初诊患儿（≤24 月龄）的回顾性队列（两院区合并，月龄按 7 档分组），曲线横轴为初诊后月数，显示至 24 月。c-index 0.734。预测值仅供临床参考，不替代医生判断；模型尚未经外部验证。</div>
   </div>
   <div class="foot">本工具为研究模型演示</div>
 </div>
