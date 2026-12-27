@@ -19,11 +19,11 @@ label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
 input,select{width:100%;padding:11px 12px;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;outline:none}
 input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 button{width:100%;padding:13px;margin-top:14px;font-size:16px;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:12px;cursor:pointer}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
-.res div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.res .num{font-size:24px;font-weight:700;color:var(--accent)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:4px}
+.res div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.res .num{font-size:20px;font-weight:700;color:var(--accent)}
 .res .lbl{font-size:12px;color:var(--muted);margin-top:2px}
-canvas{width:100%;height:220px;display:block}
+canvas{width:100%;height:220px;display:block;margin-top:8px}
 .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
 .warn{color:#b45309;font-size:13px;margin-top:8px;display:none}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin:18px 0 6px}
@@ -32,7 +32,7 @@ canvas{width:100%;height:220px;display:block}
 <body>
 <div class="wrap">
   <h1>先天性肌性斜颈恢复时间预测</h1>
-  <p class="sub">输入初诊信息，查看自初诊评估起 6 / 12 / 24 个月内的恢复概率</p>
+  <p class="sub">输入初诊信息，查看自初诊评估起各时间点的恢复概率</p>
   <div class="card">
     <div class="grid">
       <div><label>月龄（0–24）</label><input id="age" type="number" value="3" min="0" max="24" step="0.5"><div id="band" class="note" style="margin-top:6px"></div></div>
@@ -45,13 +45,9 @@ canvas{width:100%;height:220px;display:block}
     <button onclick="calc()">计算</button>
   </div>
   <div class="card">
-    <div class="res">
-      <div><div class="num" id="r6">–</div><div class="lbl">6 个月恢复</div></div>
-      <div><div class="num" id="r12">–</div><div class="lbl">12 个月恢复</div></div>
-      <div><div class="num" id="r24">–</div><div class="lbl">24 个月恢复</div></div>
-    </div>
+    <div class="res"><div><div class="num" id="t1">–</div><div class="lbl">1 个月</div></div><div><div class="num" id="t2">–</div><div class="lbl">2 个月</div></div><div><div class="num" id="t3">–</div><div class="lbl">3 个月</div></div><div><div class="num" id="t4">–</div><div class="lbl">4 个月</div></div><div><div class="num" id="t5">–</div><div class="lbl">5 个月</div></div><div><div class="num" id="t6">–</div><div class="lbl">6 个月</div></div><div><div class="num" id="t9">–</div><div class="lbl">9 个月</div></div><div><div class="num" id="t12">–</div><div class="lbl">12 个月</div></div><div><div class="num" id="t18">–</div><div class="lbl">18 个月</div></div><div><div class="num" id="t24">–</div><div class="lbl">24 个月</div></div></div>
     <canvas id="chart"></canvas>
-    <div class="note">基于 2,808 例初诊患儿（≤24 月龄）的回顾性队列（两院区合并，月龄按 7 档分组），曲线横轴为初诊后月数，显示至 24 月。c-index 0.734。预测值仅供临床参考，不替代医生判断；模型尚未经外部验证。</div>
+    <div class="note">基于 2,808 例初诊患儿（≤24 月龄）的回顾性队列（两院区合并，月龄按 7 档分组），输出 1–24 月共 10 个时间点的恢复概率；曲线横轴为初诊后月数，显示至 24 月。c-index 0.734。预测值仅供临床参考，不替代医生判断；模型尚未经外部验证。</div>
   </div>
   <div class="foot">本工具为研究模型演示</div>
 </div>
@@ -59,6 +55,7 @@ canvas{width:100%;height:220px;display:block}
 const M = {"cov": ["sex_m", "side_r", "tilt_s", "D_(0,.5]", "D_(.5,1]", "D_(1,2]", "D_(2,4]", "D_(4,6]", "D_(6,8]", "D_>8", "A_2-3", "A_3-4", "A_4-6", "A_6-9", "A_9-12", "A_12-24"], "beta": [-0.1297099588026, 0.020390736755233643, -0.31462767615213877, -0.025558227477111554, -0.4015341645792178, -1.0655553137942337, -1.5552220296389916, -1.4656051365499012, -1.4572907939586792, -1.943578782522933, 0.049119373408225246, 0.23794399138737574, 0.1420704150981923, 0.02677765748610868, -0.310359483781737, -0.45656364440956554], "se": [0.06536681021611158, 0.06722538643455205, 0.038302462371542396, 0.08745218548432035, 0.0927548374055112, 0.12380177545063206, 0.19848093540306197, 0.2006624351619074, 0.20689568903905137, 0.22878964710900987, 0.16024547105990417, 0.14767027997192708, 0.14940024049377584, 0.1527644600432765, 0.19926007994739878, 0.1934108387921323], "tilt_mean": 8.432692307692308, "tilt_sd": 5.895276524746354, "age_bands": ["<2", "2-3", "3-4", "4-6", "6-9", "9-12", "12-24"], "age_bins": [-0.001, 2, 3, 4, 6, 9, 12, 24.0001], "diff_bands": ["0", "(0,.5]", "(.5,1]", "(1,2]", "(2,4]", "(4,6]", "(6,8]", ">8"], "diff_bins": [-0.001, 0.001, 0.5, 1, 2, 4, 6, 8, 100], "baseline": [[0, 1.0], [15, 0.999031], [30, 0.974214], [45, 0.898678], [60, 0.844409], [75, 0.786053], [90, 0.736349], [105, 0.674426], [120, 0.626901], [135, 0.602663], [150, 0.556086], [165, 0.526226], [180, 0.496803], [195, 0.46857], [210, 0.429543], [225, 0.411136], [240, 0.390627], [255, 0.369367], [270, 0.339117], [285, 0.309828], [300, 0.289788], [315, 0.261266], [330, 0.24749], [345, 0.231602], [360, 0.220591], [375, 0.201868], [390, 0.192324], [405, 0.171586], [420, 0.160418], [435, 0.154474], [450, 0.138612], [465, 0.125029], [480, 0.109427], [495, 0.107395], [510, 0.099309], [525, 0.087582], [540, 0.081836], [555, 0.077722], [570, 0.069442], [585, 0.065391], [600, 0.054907], [615, 0.043339], [630, 0.043339], [645, 0.0396], [660, 0.032293], [675, 0.032293], [690, 0.028653], [705, 0.026866], [720, 0.025064], [735, 0.022952], [750, 0.018911], [765, 0.018911], [780, 0.018911], [795, 0.016772], [810, 0.014867], [825, 0.013027], [840, 0.013027], [855, 0.009014], [870, 0.009014], [885, 0.009014], [900, 0.009014], [915, 0.009014], [930, 0.009014], [945, 0.009014], [960, 0.005395], [975, 0.005395], [990, 0.005395], [1005, 0.005395], [1020, 0.005395], [1035, 0.005395], [1050, 0.005395], [1065, 0.003965], [1080, 0.003965], [1095, 0.003965]], "n": 2808, "events": 956, "max_age": 24};
 const beta = {}; M.cov.forEach((c,i)=>beta[c]=M.beta[i]);
 const B = M.baseline;
+const PTS = [[1, 30], [2, 60], [3, 90], [4, 120], [5, 150], [6, 180], [9, 270], [12, 365], [18, 540], [24, 730]];
 function ageBand(a){
   if(a<2) return '<2';
   if(a<3) return '2-3';
@@ -82,7 +79,7 @@ let curEta=0;
 function calc(){
   const age=+document.getElementById('age').value;
   const warn=document.getElementById('warn');
-  if(!(age>=0)||age>24){ warn.style.display='block'; document.getElementById('r6').textContent='–'; document.getElementById('r12').textContent='–'; document.getElementById('r24').textContent='–'; return; }
+  if(!(age>=0)||age>24){ warn.style.display='block'; PTS.forEach(p=>document.getElementById('t'+p[0]).textContent='–'); return; }
   warn.style.display='none';
   document.getElementById('band').textContent='月龄档：'+ageBand(age)+' 月';
   const sex=document.getElementById('sex').value;
@@ -90,9 +87,7 @@ function calc(){
   const tilt=+document.getElementById('tilt').value;
   const diff=+document.getElementById('diff').value;
   curEta=etaOf(age,sex,side,tilt,diff);
-  document.getElementById('r6').textContent=fmt(recAt(180,curEta));
-  document.getElementById('r12').textContent=fmt(recAt(365,curEta));
-  document.getElementById('r24').textContent=fmt(recAt(730,curEta));
+  PTS.forEach(p=>document.getElementById('t'+p[0]).textContent=fmt(recAt(p[1],curEta)));
   draw();
 }
 function draw(){
@@ -106,11 +101,11 @@ function draw(){
   const accent=css.getPropertyValue('--accent').trim()||'#2563eb';
   ctx.strokeStyle=line;ctx.fillStyle=muted;ctx.lineWidth=1;ctx.font='11px sans-serif';
   for(let i=0;i<=4;i++){const y=pad.t+yh*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((100-25*i)+'%',4,y+4);}
-  for(let i=0;i<=6;i++){const x=pad.l+xw*i/6;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+yh);ctx.stroke();ctx.fillText((i*6)+'月',x-8,h-8);}
+  for(let i=0;i<=4;i++){const x=pad.l+xw*i/4;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+yh);ctx.stroke();ctx.fillText((i*6)+'月',x-8,h-8);}
   ctx.beginPath();ctx.strokeStyle=accent;ctx.lineWidth=2;
   const maxT=730;
-  for(let i=0;i<=180;i++){
-    const t=maxT*i/180;const r=recAt(t,curEta)*100;
+  for(let i=0;i<=240;i++){
+    const t=maxT*i/240;const r=recAt(t,curEta)*100;
     const x=pad.l+xw*(t/maxT);const y=pad.t+yh*(1-r/100);
     if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
   }
